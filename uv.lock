@@ -1099,21 +1099,21 @@ wheels = [
 
 [[package]]
 name = "pyproject-fmt-py"
-version = "0.0.1"
+version = "0.0.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "packaging" },
     { name = "tomlkit" },
     { name = "wcwidth" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e5/37/1514f6f8ad8f4363756bd2fc5bcf90589630a98b82a3fb0a26d30338dd43/pyproject_fmt_py-0.0.1.tar.gz", hash = "sha256:dc3659e1d0f3752c318ebc8da52331dffda9933658dc55e0c4aaf8ea3a10550a", size = 80070, upload-time = "2026-09-24T13:20:21.034Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d2/a8/58ad6938e0b9fa409b32056dfed33e6b5055970fa00b8905b04d9a8e62ef/pyproject_fmt_py-0.0.2.tar.gz", hash = "sha256:3c88c03f21bba31020c6697ce98e88523eb3afafd8ced3ddc46c2c5d6680c2df", size = 80636, upload-time = "2026-11-02T17:28:21.484Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a1/45/27fba21360dc25550b64974a71d577db2c928cab5bd8475261ab0e907fd8/pyproject_fmt_py-0.0.1-py3-none-any.whl", hash = "sha256:8aad7816190d065cb93390348dd8dccd4013810d28adf148cf14cefc605ac838", size = 100162, upload-time = "2026-09-24T13:20:19.916Z" },
+    { url = "https://files.pythonhosted.org/packages/cf/0f/543154d95aef3fcfd242c7de650ff882c74e405164747846a8f96730f70a/pyproject_fmt_py-0.0.2-py3-none-any.whl", hash = "sha256:0b5eea80eccdfd88809cd2c68a36030725ddccce1bb6eba9366fc2a42008751d", size = 100177, upload-time = "2026-11-02T17:28:20.207Z" },
 ]
 
 [[package]]
 name = "pytest"
-version = "9.1.1"
+version = "9.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "colorama", marker = "sys_platform == 'win32'" },
@@ -1124,9 +1124,9 @@ dependencies = [
     { name = "pygments" },
     { name = "tomli", marker = "python_full_version < '3.11'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e4/47/b9efed96c114afcfa3c9d3fe98a76a1d14c74a9e266d397cf6eb64be5e01/pytest-9.1.1.tar.gz", hash = "sha256:1088fbde8f2b49d95a549a195707afa7a76a3ce9bcadc26b6d71f0ffda5fe313", size = 1636369, upload-time = "2026-06-19T10:58:32.857Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/79/42/bb4641652e58dedeac2ec51abc1f8cae4fee4ec63899a0999016229a0f2a/pytest-9.2.0.tar.gz", hash = "sha256:97c4f3b1f3c7414aa36465e09b8220f1d03627993bd51b1282e193753c80557b", size = 1797555, upload-time = "2026-10-27T21:30:20.728Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/24/25/1de2678b631f5a49215c6c96fff41ba892b0a34df68d6d80292b1b48aa7f/pytest-9.1.1-py3-none-any.whl", hash = "sha256:37a86b45efb9a47a61a36449063e8e18d0cab3161329fc099eb21783169c4f0c", size = 386536, upload-time = "2026-06-19T10:58:31.347Z" },
+    { url = "https://files.pythonhosted.org/packages/51/39/1f5d8c8877a0fa327db959c19341d4be61660de1ab6b7391f9eb805bcd67/pytest-9.2.0-py3-none-any.whl", hash = "sha256:07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588", size = 411776, upload-time = "2026-10-27T21:30:19.131Z" },
 ]
 
 [[package]]

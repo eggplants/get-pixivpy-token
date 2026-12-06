@@ -8,7 +8,7 @@ import pytest
 from gppt import browser
 from gppt.browser import LoginError, TotpProvider
 
-SECRET = "JBSWY3DPEHPK3PXP"
+SECRET = "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP"
 
 
 class FakeLocator:
@@ -82,7 +82,7 @@ def test_totp_provider_derives_a_code_from_a_base32_secret() -> None:
 
 
 def test_totp_provider_accepts_a_spaced_secret() -> None:
-    provider = TotpProvider("JBSW Y3DP EHPK 3PXP")
+    provider = TotpProvider("JBSW Y3DP EHPK 3PXP JBSW Y3DP EHPK 3PXP")
 
     assert provider.code() == pyotp.TOTP(SECRET).now()
 
@@ -94,8 +94,13 @@ def test_totp_provider_accepts_an_otpauth_uri() -> None:
 
 
 def test_totp_provider_rejects_a_malformed_secret() -> None:
-    with pytest.raises(ValueError, match="not valid base32"):
+    with pytest.raises(ValueError, match="not usable"):
         TotpProvider("not base32!")
+
+
+def test_totp_provider_rejects_a_too_short_secret() -> None:
+    with pytest.raises(ValueError, match=r"not usable.*112 bits"):
+        TotpProvider("JBSWY3DPEHPK3PXP")
 
 
 def test_totp_provider_rejects_an_hotp_uri() -> None:

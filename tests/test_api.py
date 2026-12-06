@@ -193,15 +193,15 @@ def test_get_token_propagates_a_login_failure(
 
 
 def test_login_passes_the_totp_secret_to_the_browser(no_browser: list[dict[str, Any]]) -> None:
-    gppt.login("me", "pw", "JBSWY3DPEHPK3PXP")
+    gppt.login("me", "pw", "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP")
 
-    assert no_browser[0]["totp"].code() == pyotp.TOTP("JBSWY3DPEHPK3PXP").now()
+    assert no_browser[0]["totp"].code() == pyotp.TOTP("JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP").now()
 
 
 def test_login_rejects_a_malformed_totp_secret_before_opening_a_browser(
     no_browser: list[dict[str, Any]],
 ) -> None:
-    with pytest.raises(ValueError, match="not valid base32"):
+    with pytest.raises(ValueError, match="not usable"):
         gppt.login("me", "pw", "not base32!")
 
     assert no_browser == []
@@ -219,12 +219,12 @@ def test_get_token_uses_the_profiles_totp_secret(
 ) -> None:
     config.save(
         "work",
-        config.ProfileConfig(username="me", password="pw", totp_secret="JBSWY3DPEHPK3PXP"),
+        config.ProfileConfig(username="me", password="pw", totp_secret="JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP"),
     )
 
     gppt.get_token("work")
 
-    assert no_browser[0]["totp"].code() == pyotp.TOTP("JBSWY3DPEHPK3PXP").now()
+    assert no_browser[0]["totp"].code() == pyotp.TOTP("JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP").now()
 
 
 def test_get_token_prefers_the_totp_environment_variable(
@@ -232,12 +232,14 @@ def test_get_token_prefers_the_totp_environment_variable(
     config_dir: Path,  # noqa: ARG001
     no_browser: list[dict[str, Any]],
 ) -> None:
-    config.save("work", config.ProfileConfig(username="me", password="pw", totp_secret="AAAAAAAAAAAAAAAA"))
-    monkeypatch.setenv(config.TOTP_SECRET_ENV, "JBSWY3DPEHPK3PXP")
+    config.save(
+        "work", config.ProfileConfig(username="me", password="pw", totp_secret="AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA")
+    )
+    monkeypatch.setenv(config.TOTP_SECRET_ENV, "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP")
 
     gppt.get_token("work")
 
-    assert no_browser[0]["totp"].code() == pyotp.TOTP("JBSWY3DPEHPK3PXP").now()
+    assert no_browser[0]["totp"].code() == pyotp.TOTP("JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP").now()
 
 
 def test_get_token_falls_back_to_the_totp_prompt(

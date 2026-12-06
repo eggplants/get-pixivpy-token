@@ -131,12 +131,11 @@ def _parse_totp(secret: str) -> pyotp.TOTP:
         return parsed
 
     # pixiv displays the secret in space-separated groups; accept it verbatim.
-    totp = pyotp.TOTP(secret.replace(" ", ""))
     try:
+        totp = pyotp.TOTP(secret.replace(" ", ""))
         totp.now()
-    # pyotp surfaces a bad secret late, as a binascii/TypeError from .now().
     except Exception as exc:
-        msg = f"The configured TOTP secret is not valid base32: {exc}"
+        msg = f"The configured TOTP secret is not usable: {exc}"
         raise ValueError(msg) from exc
     return totp
 

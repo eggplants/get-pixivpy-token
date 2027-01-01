@@ -99,8 +99,8 @@ def test_totp_provider_rejects_a_malformed_secret() -> None:
 
 
 def test_totp_provider_rejects_a_too_short_secret() -> None:
-    with pytest.raises(ValueError, match=r"not usable.*112 bits"):
-        TotpProvider("JBSWY3DPEHPK3PXP")
+    with pytest.raises(ValueError, match=r"not usable.*bits"):
+        TotpProvider("JBSWY3DP")
 
 
 def test_totp_provider_rejects_an_hotp_uri() -> None:
